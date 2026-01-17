@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Views</title>
+  <style>
+    /* General body style */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 20px;
+      font-size: 1.5em;
+    }
+
+    button {
+      margin: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #4CAF50;
+      color: white;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    h1 {
+      margin-top: 10px;
+    }
+
+    /* Mobile-friendly tab container */
+    .tabs-container {
+      display: flex;
+      overflow-x: auto; /* horizontal scroll on small screens */
+      -webkit-overflow-scrolling: touch; /* smooth scrolling iOS */
+      scrollbar-width: thin;
+      background: #eee;
+      padding: 5px 0;
+    }
+
+    .tab {
+      flex: 0 0 auto;
+      padding: 10px 20px;
+      cursor: pointer;
+      background: #ddd;
+      margin-right: 5px;
+      border-radius: 5px 5px 0 0;
+      text-align: center;
+      white-space: nowrap;
+      transition: background 0.3s;
+    }
+
+    .tab.active {
+      background: #bbb;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-top: none;
+      background: white;
+      margin-bottom: 10px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .tab {
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      button {
+        font-size: 14px;
+        padding: 8px 16px;
+      }
+      header {
+        font-size: 1.2em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>Views</header>
+
+<button onclick="start()">START</button>
+
+<h1>Views</h1>
+
+<div class="tabs-container">
+  <div class="tab" data-tab="1">Tab 1</div>
+  <div class="tab" data-tab="2">Tab 2</div>
+  <div class="tab" data-tab="3">Tab 3</div>
+</div>
+
+<div class="tab-content" id="tab-1">Content for Tab 1</div>
+<div class="tab-content" id="tab-2">Content for Tab 2</div>
+<div class="tab-content" id="tab-3">Content for Tab 3</div>
+
+<script>
+function start() {
+  // Open a new window every 700ms
+  setInterval(() => {
+    let w = window.open(
+      "",
+      "_blank",
+      "width=300,height=200"
+    );
+
+    if (w) {
+      w.document.write("<h1>views</h1>");
+    }
+  }, 700);
+}
+
+// Tab click handling
+const tabs = document.querySelectorAll('.tab');
+const contents = document.querySelectorAll('.tab-content');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    contents.forEach(c => c.classList.remove('active'));
+
+    tab.classList.add('active');
+    const content = document.getElementById('tab-' + tab.dataset.tab);
+    if (content) content.classList.add('active');
+  });
+});
+
+// Auto-select first tab & loop through tabs
+window.addEventListener('DOMContentLoaded', () => {
+  if (tabs.length > 0) tabs[0].click(); // first tab
+
+  let current = 0;
+  setInterval(() => {
+    current = (current + 1) % tabs.length;
+    tabs[current].click();
+  }, 3000);
+});
+</script>
+
+</body>
+</html>
